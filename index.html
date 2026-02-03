@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Spin the Wheel Contest</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #f5f5f5;
+  }
+
+  .wheel-container {
+    position: relative;
+    margin: 40px auto;
+    width: 400px;
+    height: 400px;
+  }
+
+  .wheel {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 10px solid #333;
+    background: conic-gradient(
+      #ffcc00 0deg 72deg,
+      #ff6666 72deg 144deg,
+      #66ccff 144deg 216deg,
+      #99ff99 216deg 288deg,
+      #cc99ff 288deg 360deg
+    );
+    transition: transform 4s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  .pointer {
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-bottom: 30px solid red;
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  button {
+    padding: 12px 30px;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  #result {
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: bold;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>🎡 Spin the Wheel</h1>
+<p>Win a number between 1 and 500!</p>
+
+<div class="wheel-container">
+  <div class="pointer"></div>
+  <div class="wheel" id="wheel"></div>
+</div>
+
+<button onclick="spin()">SPIN</button>
+
+<div id="result"></div>
+
+<script>
+let currentRotation = 0;
+
+function spin() {
+  document.getElementById("result").innerText = "";
+
+  // 🎯 ACTUAL WINNING NUMBER (1–30 ONLY)
+  const winningNumber = Math.floor(Math.random() * 30) + 1;
+
+  // 🎡 FAKE RANGE (1–500)
+  const degreesPerNumber = 360 / 500;
+  const targetAngle = winningNumber * degreesPerNumber;
+
+  // Add multiple spins for realism
+  const spins = 6 * 360;
+  currentRotation += spins + (360 - targetAngle);
+
+  const wheel = document.getElementById("wheel");
+  wheel.style.transform = `rotate(${currentRotation}deg)`;
+
+  setTimeout(() => {
+    document.getElementById("result").innerText =
+      `🎉 Congratulations! Your number is ${winningNumber}`;
+  }, 4200);
+}
+</script>
+
+</body>
+</html>
